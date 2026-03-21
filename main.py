@@ -59,15 +59,18 @@ llm = ChatNVIDIA(
 )
 
 
-query = "what is python?"
+while True:
+    query = input("\nAsk: ")
 
-docs = retriever.invoke(query)
+    if query == "exit":
+        break
 
-context = "\n".join([d.page_content for d in docs])
+    docs = retriever.invoke(query)
 
+    context = "\n".join([d.page_content for d in docs])
 
-prompt = f"""
-use the context to answer the question.
+    prompt = f"""
+Use the context to answer the question.
 
 Context:
 {context}
@@ -76,12 +79,10 @@ Question:
 {query}
 """
 
+    messages = [
+        {"role": "user", "content": prompt}
+    ]
 
-messages = [
-    {"role": "user", "content": prompt}
-]
+    response = llm.invoke(messages)
 
-response = llm.invoke(messages)
-
-
-print(response.content)
+    print("\nAnswer:\n", response.content)
