@@ -1,0 +1,4 @@
+i dont know python.
+Python is a programming language.
+AI is future.
+LangChain is used for LLM apps.
